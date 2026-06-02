@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-02T00:00:00.000Z",
+  "title": "Design System: Anniversary",
+  "extensions": {
+    "colorMeta": {
+      "deep-rose": {
+        "role": "primary",
+        "displayName": "Deep Rose",
+        "canonical": "oklch(0.58 0.17 358)",
+        "tonalRamp": ["#3a0e1d", "#5e1730", "#842043", "#aa2957", "#d6336c", "#e27a9b", "#efb0c6", "#fad9e3"]
+      },
+      "blush-white": {
+        "role": "neutral",
+        "displayName": "Blush White",
+        "canonical": "oklch(0.98 0.012 350)",
+        "tonalRamp": ["#3a2e33", "#5c4a51", "#856a73", "#b09099", "#d8bcc3", "#f0dde2", "#fff0f3", "#fff5f7"]
+      },
+      "ash-mauve": {
+        "role": "neutral",
+        "displayName": "Ash Mauve",
+        "canonical": "oklch(0.52 0.045 358)",
+        "tonalRamp": ["#241820", "#3c2832", "#543846", "#6e495a", "#8a5a6d", "#a87f8e", "#c6a8b3", "#e3d3d9"]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "oklch(0.99 0.006 350)",
+        "tonalRamp": ["#3a3034", "#5c4d52", "#857277", "#b0999f", "#d8c5ca", "#f1e6ea", "#fff5f8", "#fffafc"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.27 0.004 350)",
+        "tonalRamp": ["#171717", "#262626", "#404040", "#525252", "#737373", "#a3a3a3", "#d4d4d4", "#e5e5e5"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero title only; masked word-by-word reveal." },
+      "numeral": { "displayName": "Numeral", "purpose": "Days-together counter; tabular figures, counts up on scroll." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles and the finale line." },
+      "title": { "displayName": "Title", "purpose": "Letter salutation and milestone titles." },
+      "body": { "displayName": "Body", "purpose": "Letter and section prose; cap measure 65-75ch." },
+      "label": { "displayName": "Label", "purpose": "Uppercase kickers above headings." }
+    },
+    "shadows": [
+      { "name": "ambient-card", "value": "0 20px 40px -24px rgba(0,0,0,0.12)", "purpose": "Diffuse low shadow on the letter card and panels, paired with a hairline ring." },
+      { "name": "lift-hover", "value": "0 28px 60px -28px rgba(0,0,0,0.22)", "purpose": "Grows from rest on polaroid/envelope hover, with a small translateY/scale." },
+      { "name": "accent-glow", "value": "0 10px 24px rgba(214,51,108,0.2)", "purpose": "Soft rose halo under the music pill and the closed envelope." }
+    ],
+    "motion": [
+      { "name": "ease-expo-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default exponential ease-out for reveals, hovers, and the letter timeline. No bounce." },
+      { "name": "ease-sine-inout", "value": "cubic-bezier(0.37, 0, 0.63, 1)", "purpose": "Idle loops: seal breathing, bokeh drift, aurora." },
+      { "name": "aurora-loop", "value": "26s", "purpose": "Background aurora drift cycle." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pill action button; the page's only call to action style.",
+      "html": "<button class=\"ds-btn-primary\">Back to us</button>",
+      "css": ".ds-btn-primary{background:var(--primary,#d6336c);color:#fffafc;border:none;border-radius:9999px;padding:.625rem 1.5rem;font:500 .875rem/1 Geist,system-ui,sans-serif;cursor:pointer;transition:transform .4s cubic-bezier(.16,1,.3,1),filter .4s cubic-bezier(.16,1,.3,1)}.ds-btn-primary:hover{transform:scale(1.05);filter:brightness(.96)}.ds-btn-primary:focus-visible{outline:2px solid var(--primary,#d6336c);outline-offset:2px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Builder text field; paper surface, hairline border, rose focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"you@example.com\" />",
+      "css": ".ds-input{background:#fffafc;color:#262626;border:1px solid #e5e5e5;border-radius:.75rem;padding:.625rem .75rem;font:400 .875rem Geist,system-ui,sans-serif;outline:none;transition:border-color .2s ease}.ds-input::placeholder{color:#a89aa0}.ds-input:focus{border-color:var(--primary,#d6336c)}"
+    },
+    {
+      "name": "Polaroid",
+      "kind": "card",
+      "refersTo": "polaroid",
+      "description": "Gallery photo print; idle tilt that straightens and lifts on hover.",
+      "html": "<figure class=\"ds-polaroid\"><div class=\"ds-polaroid__img\"></div><figcaption>Your smile</figcaption></figure>",
+      "css": ".ds-polaroid{display:inline-block;margin:0;background:#fff;border-radius:.25rem;padding:.75rem .75rem 3rem;box-shadow:0 20px 40px -24px rgba(0,0,0,.18);box-shadow:0 20px 40px -24px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.05);transform:rotate(-3deg);transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-polaroid:hover{transform:rotate(0) scale(1.03)}.ds-polaroid__img{width:220px;aspect-ratio:1;border-radius:.125rem;background:radial-gradient(120% 120% at 30% 20%,#f6d2de,#caa3b1)}.ds-polaroid figcaption{margin-top:.75rem;text-align:center;color:#8a5a6d;font:400 .875rem cursive}"
+    },
+    {
+      "name": "Letter Card",
+      "kind": "card",
+      "refersTo": "card-letter",
+      "description": "The unfolded letter surface: paper, rose top accent, ambient shadow.",
+      "html": "<article class=\"ds-letter\"><h3>To my love</h3><p>Thank you for every quiet morning and every loud, happy night.</p><p class=\"ds-letter__sig\">Yours, always</p></article>",
+      "css": ".ds-letter{position:relative;max-width:34rem;background:#fffafc;border:1px solid color-mix(in oklch,var(--primary,#d6336c) 10%,transparent);border-radius:1.5rem;padding:2.5rem;box-shadow:0 20px 40px -24px rgba(0,0,0,.12);color:#8a5a6d;font:400 1.05rem/1.85 Geist,system-ui,sans-serif;overflow:hidden}.ds-letter::before{content:\"\";position:absolute;left:0;right:0;top:0;height:6px;background:var(--primary,#d6336c)}.ds-letter h3{margin:0 0 1.25rem;font:600 1.5rem/1.2 Fraunces,Georgia,serif;color:var(--primary,#d6336c)}.ds-letter__sig{margin-top:1.75rem;text-align:right;font:600 1.25rem/1 Fraunces,Georgia,serif;font-style:italic;color:var(--primary,#d6336c)}"
+    },
+    {
+      "name": "Music Pill",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Floating mute/unmute control with an animated equalizer when playing.",
+      "html": "<button class=\"ds-music\"><span class=\"ds-music__eq\"><i></i><i></i><i></i></span>Now playing</button>",
+      "css": ".ds-music{display:inline-flex;align-items:center;gap:.75rem;background:var(--primary,#d6336c);color:#fff;border:none;border-radius:9999px;padding:.625rem 1rem .625rem .75rem;box-shadow:0 10px 24px rgba(214,51,108,.2);font:500 .75rem Geist,system-ui,sans-serif;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-music:hover{transform:scale(1.05)}.ds-music__eq{display:flex;align-items:flex-end;gap:3px;height:1.25rem}.ds-music__eq i{width:3px;height:100%;background:#fff;transform-origin:bottom;animation:ds-eq .9s ease-in-out infinite}.ds-music__eq i:nth-child(2){animation-delay:.16s}.ds-music__eq i:nth-child(3){animation-delay:.32s}@keyframes ds-eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Handwritten Keepsake",
+    "overview": "This is an editorial love letter that happens to scroll. Every choice should feel like it was set by one hand for one person, then kept: serif headlines like a magazine masthead, generous quiet space, soft blush light, and a single warm rose that carries the romance. It is read on a phone in a quiet moment, so it leans intimate and unhurried, not performative. When it reaches for the cinematic (the parallax photo, the petals, the opening envelope), grandeur is in service of closeness, never a flex. The system is committed in color strategy: one saturated rose does the emotional work over a near-white blush field, with mauve as the calm reading voice. Depth is atmospheric, conveyed by diffuse low shadows, hairline rings, and color-mix tints rather than heavy elevation. Motion is choreographed but eased and reduced-motion-safe, so the page reads as a sequence of turned pages.",
+    "keyCharacteristics": [
+      "One rose accent over blush near-white; mauve for reading.",
+      "Fraunces serif for feeling, Geist sans for function.",
+      "Soft, ambient depth: diffuse shadows + hairline rings, never hard.",
+      "Choreographed but quiet motion; honors prefers-reduced-motion.",
+      "Theme colors are per-page editable, but these defaults are the brand."
+    ],
+    "rules": [
+      { "name": "The One Rose Rule", "body": "A single accent (Deep Rose) carries the entire romance. Do not introduce a second competing accent on the public page; everything not rose is blush, mauve, or paper.", "section": "colors" },
+      { "name": "The Theme Is Hers Rule", "body": "Background, primary, secondary, scrollbar/progress, and selection colors are editable per page (theme JSONB) and injected to :root at render. These hex defaults are the brand starting point, not a cage; overrides must still pass readable contrast.", "section": "colors" },
+      { "name": "The Serif-Speaks Rule", "body": "Fraunces appears only on emotional or headline moments (hero, section titles, letter, finale, counter, signature). Geist carries everything functional. A serif body paragraph or a sans hero is forbidden.", "section": "typography" },
+      { "name": "The Kicker Rule", "body": "Every section opens with an uppercase Geist label at 0.3em tracking in mauve, then the Fraunces headline beneath it.", "section": "typography" },
+      { "name": "The No-Hard-Shadow Rule", "body": "Shadows are diffuse, low-opacity, and large-radius. If an edge reads as a crisp dark line or a 2014 drop shadow, it is wrong. Prefer a hairline ring plus a soft ambient shadow.", "section": "elevation" },
+      { "name": "The Lift-On-Touch Rule", "body": "Photo and letter surfaces are flat at rest. Elevation is a response to interaction (hover, focus), never a permanent decoration.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep one accent: Deep Rose (#d6336c) carries the romance over blush near-white and mauve text.",
+      "Do use Fraunces for headline/emotional type and Geist for everything functional.",
+      "Do build depth from diffuse low shadows, hairline rings, and color-mix(in oklch, ...) tints; lift surfaces only on interaction.",
+      "Do keep text legible over photos and video with the blush legibility tints, and honor prefers-reduced-motion on every animation.",
+      "Do tint every neutral toward the blush/rose hue; reach for OKLCH color-mix rather than flat grays on the public page."
+    ],
+    "donts": [
+      "Don't use cheesy cliches: no emoji-heart confetti as the motif, no comic or novelty script fonts, no Canva-valentine sticker energy.",
+      "Don't introduce corporate / SaaS chrome on the public page: no dashboard panels, no hero-metric template, nothing cold or transactional.",
+      "Don't go loud & garish: no neon, no oversaturated candy-pink, nothing busy or overstimulating.",
+      "Don't let it become a generic wedding template; it must feel made by one person for one person.",
+      "Don't use pure #000 or #fff on the public page, gradient-clip text, decorative glassmorphism, hard 2014-style drop shadows, or colored side-stripe borders."
+    ]
+  }
+}

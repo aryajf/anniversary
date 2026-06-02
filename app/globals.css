@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/* Dynamic theme variables (the romantic "Pink" default). Overridden  */
+/* per-page from the DB via inline CSS vars on the page wrapper.       */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fff5f7;
+  --primary: #d6336c;
+  --secondary: #8a5a6d;
+  /* These fall back to the colors above unless the theme overrides them.
+     --scrollbar now drives the top scroll-progress bar color. */
+  --scrollbar: var(--primary);
+  --selection-bg: var(--primary);
+  --selection-text: var(--bg);
 }
 
+/* Text selection highlight */
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+/* Hide the browser scrollbar everywhere (content still scrolls). */
+html {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* old Edge */
+}
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Expose dynamic vars + fonts to Tailwind v4 utilities. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--bg);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-serif);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--secondary);
+  overflow-x: hidden; /* guard against motion-transform drift on small screens */
+  font-family: var(--font-sans), system-ui, sans-serif;
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+/* Slow drifting aurora built from the theme's primary/background colors.
+   Animates background-position only (cheap, GPU-friendly). */
+@keyframes aurora-drift {
+  0% {
+    background-position:
+      0% 50%,
+      100% 50%,
+      50% 0%;
+  }
+  50% {
+    background-position:
+      100% 50%,
+      0% 50%,
+      50% 100%;
+  }
+  100% {
+    background-position:
+      0% 50%,
+      100% 50%,
+      50% 0%;
+  }
+}
+
+.aurora {
+  background-image:
+    radial-gradient(
+      40% 55% at 18% 32%,
+      color-mix(in oklch, var(--primary) 38%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 60% at 82% 28%,
+      color-mix(in oklch, var(--primary) 24%, transparent) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      55% 65% at 50% 100%,
+      color-mix(in oklch, var(--secondary) 30%, transparent) 0%,
+      transparent 70%
+    );
+  background-size: 200% 200%;
+  animation: aurora-drift 26s ease-in-out infinite;
+}
+
+/* Music player equalizer bars */
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  height: 100%;
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+  .aurora {
+    animation: none;
+  }
+  .eq-bar {
+    animation: none;
+    transform: scaleY(0.7);
+  }
 }
